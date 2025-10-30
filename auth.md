@@ -7,7 +7,7 @@ Targetnya: bisa **register → login → pakai token Bearer** untuk akses CRUD `
 ```bash
 cd api-laravel
 composer require laravel/sanctum
-php artisan vendor:publish --provider="Laravel\Sanctum\SanctumServiceProvider"
+php artisan vendor:publish --provider="Laravel\Sanctum\SanctumServiceProvider" 
 php artisan migrate
 ```
 
