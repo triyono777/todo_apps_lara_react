@@ -83,7 +83,7 @@ Supaya ada admin siap pakai:
 ```bash
 php artisan tinker
 ```
-
+masuk ke file /database/seeders/DatabaseSeeder.php
 ```php
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
