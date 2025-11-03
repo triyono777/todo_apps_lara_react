@@ -130,13 +130,14 @@ class RoleMiddleware
 }
 ```
 
-Daftarkan middleware ke alias di `app/Http/Kernel.php`:
+Daftarkan alias middleware di `bootstrap/app.php` (Laravel 11+):
 
 ```php
-protected $routeMiddleware = [
-    // ...
-    'role' => \App\Http\Middleware\RoleMiddleware::class,
-];
+->withMiddleware(function (Middleware $middleware): void {
+    $middleware->alias([
+        'role' => \App\Http\Middleware\RoleMiddleware::class,
+    ]);
+})
 ```
 
 # 6) Proteksi Rute Berdasarkan Role
