@@ -7,10 +7,15 @@ use App\Http\Controllers\Api\AdminUserController;
 
 Route::get('/health', fn() => response()->json(['status' => 'ok']));
 
-Route::middleware(['auth:sanctum', 'role:admin'])
+Route::prefix('auth')->group(function () {
+Route::post('/register', [AuthController::class, 'register']);
+Route::post('/login', [AuthController::class, 'login']);
+});
+
+Route::middleware(['auth:sanctum', 'role:admin,user'])
 ->apiResource('todos', TodoController::class);
 
-Route::middleware(['auth:sanctum', 'role:admin'])
+Route::middleware(['auth:sanctum', 'role:admin,user'])
 ->post('/auth/create-user', [AdminUserController::class, 'store']);
 
 Route::middleware(['auth:sanctum', 'role:admin,user'])
