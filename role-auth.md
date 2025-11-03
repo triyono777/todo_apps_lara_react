@@ -150,7 +150,7 @@ Route::middleware(['auth:sanctum', 'role:admin'])
     ->apiResource('todos', TodoController::class);
 
 Route::middleware(['auth:sanctum', 'role:admin'])
-    ->post('/auth/create-user', [AdminController::class, 'store']);
+    ->post('/auth/create-user', [AdminUserController::class, 'store']);
 
 Route::middleware(['auth:sanctum', 'role:admin,user'])
     ->get('/auth/me', [AuthController::class, 'me']);
