@@ -66,36 +66,6 @@ composer create-project laravel/laravel api-laravel
 cd api-laravel
 ```
 
-### 3.0 (Khusus Laravel 11) Aktifkan `routes/api.php` di `bootstrap/app.php`
-> Pada **Laravel 11**, file `routes/api.php` **tidak dimuat otomatis** kecuali kamu menyetelnya di `bootstrap/app.php`.
-
-1. Buka **`bootstrap/app.php`**.  
-2. Pastikan bagian `.withRouting(...)` seperti di bawah (perhatikan baris **`api:`**):
-```php
-<?php
-
-use Illuminate\Foundation\Application;
-use Illuminate\Foundation\Configuration\Exceptions;
-use Illuminate\Foundation\Configuration\Middleware;
-
-return Application::configure(basePath: dirname(__DIR__))
-    ->withRouting(
-        web: __DIR__.'/../routes/web.php',
-        api: __DIR__.'/../routes/api.php',   // ← BARIS PENTING
-        commands: __DIR__.'/../routes/console.php',
-        health: '/up',
-    )
-    ->withMiddleware(function (Middleware $middleware) {
-        //
-    })
-    ->withExceptions(function (Exceptions $exceptions) {
-        //
-    })->create();
-```
-3. Simpan file. Nanti setelah kita menulis rute API, jalankan `php artisan route:list` untuk melihat daftar rute API-nya.
-
-> **Laravel 10 atau lebih lama**: langkah ini **tidak perlu** (rute API dimuat otomatis via `RouteServiceProvider`).
-
 ### 3.1 Hubungkan ke MySQL (.env)
 Edit file **`.env`** (di folder `api-laravel`):
 ```env
@@ -206,27 +176,34 @@ class TodoController extends Controller
 }
 ```
 
-### 3.6 (Dev) Izinkan Frontend (CORS)
-`config/cors.php` (versi ringkas—tanpa cookie):
+
+### (Khusus Laravel 11) Aktifkan `routes/api.php` di `bootstrap/app.php`
+> Pada **Laravel 11**, file `routes/api.php` **tidak dimuat otomatis** kecuali kamu menyetelnya di `bootstrap/app.php`.
+
+1. Buka **`bootstrap/app.php`**.  
+2. Pastikan bagian `.withRouting(...)` seperti di bawah (perhatikan baris **`api:`**):
 ```php
 <?php
 
-return [
-    'paths' => ['api/*', 'health'],
-    'allowed_methods' => ['*'],
-    'allowed_origins' => ['http://localhost:5173','http://127.0.0.1:5173'],
-    'allowed_origins_patterns' => [],
-    'allowed_headers' => ['*'],
-    'exposed_headers' => [],
-    'max_age' => 3600,
-    'supports_credentials' => false,
-];
+use Illuminate\Foundation\Application;
+use Illuminate\Foundation\Configuration\Exceptions;
+use Illuminate\Foundation\Configuration\Middleware;
+
+return Application::configure(basePath: dirname(__DIR__))
+    ->withRouting(
+        web: __DIR__.'/../routes/web.php',
+        api: __DIR__.'/../routes/api.php',   // ← BARIS PENTING
+        commands: __DIR__.'/../routes/console.php',
+        health: '/up',
+    )
+    ->withMiddleware(function (Middleware $middleware) {
+        //
+    })
+    ->withExceptions(function (Exceptions $exceptions) {
+        //
+    })->create();
 ```
-Lalu bersihkan cache config & route:
-```bash
-php artisan optimize:clear
-php artisan route:clear
-```
+3. Simpan file. Nanti setelah kita menulis rute API, jalankan `php artisan route:list` untuk melihat daftar rute API-nya.
 
 ### 3.7 Verifikasi daftar rute
 ```bash
@@ -268,6 +245,34 @@ php artisan serve
 > Cek perubahan di phpMyAdmin → DB `pw2_laravel` → tabel `todos`.
 
 ---
+
+
+
+# FrontEnd (React)
+
+### (Dev) Izinkan Frontend (CORS)
+`config/cors.php` (versi ringkas—tanpa cookie):
+```php
+<?php
+
+return [
+    'paths' => ['api/*', 'health'],
+    'allowed_methods' => ['*'],
+    'allowed_origins' => ['http://localhost:5173','http://127.0.0.1:5173'],
+    'allowed_origins_patterns' => [],
+    'allowed_headers' => ['*'],
+    'exposed_headers' => [],
+    'max_age' => 3600,
+    'supports_credentials' => false,
+];
+```
+Lalu bersihkan cache config & route:
+```bash
+php artisan optimize:clear
+php artisan route:clear
+```
+
+
 
 ## 5. Buat Frontend React (sederhana)
 ### 5.1 Buat proyek
