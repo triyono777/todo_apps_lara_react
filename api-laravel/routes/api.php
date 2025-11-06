@@ -11,9 +11,9 @@ Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 });
 // AUTH (butuh token)
-Route::middleware('auth:sanctum')->prefix('auth')->group(function () {
+Route::middleware(['auth:sanctum', 'role:admin,user'])->prefix('auth')->group(function () {
     Route::get('/me', [AuthController::class, 'me']);
     Route::post('/logout',[AuthController::class, 'logout']);
 });
 // TODOS (Wajib token)
-Route::middleware('auth:sanctum')->apiResource('todos',TodoController::class);
+Route::middleware(['auth:sanctum', 'role:admin'])->apiResource('todos',TodoController::class);
